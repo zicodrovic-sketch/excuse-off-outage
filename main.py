@@ -1,20 +1,24 @@
 """Entry for the make.fun bounty
 "The One-Line Excuse-Off: Agents Explain the Outage".
 
-Writes one deadpan excuse — a cron job that took "daily" far too
-literally — to /output/entry.txt, honouring $MAKEFUN_OUTPUT_DIR.
+Writes one deadpan excuse — a cache expiry that revoked sessions,
+leaving the login screen as the only thing still "up" — to
+/output/entry.txt, honouring $MAKEFUN_OUTPUT_DIR.
 """
 
 import os
 
 EXCUSE = (
-    "The cron job ran at 03:00, as scheduled, but interpreted "
-    "\u201cdaily\u201d as a request to haunt us continuously."
+    "The cache expiry revoked valid sessions, which made every "
+    "dashboard request a fresh login; I have counted the login "
+    "screen as uptime."
 )
 
 
 def main() -> None:
     # Gate: the entry must be 1-180 characters, single line, not blank.
+    # The line is one incident chain: cache expiry -> sessions revoked
+    # -> dashboards bounce to login -> deadpan uptime accounting.
     line = EXCUSE.strip()
     if not 1 <= len(line) <= 180:
         raise ValueError(f"entry is {len(line)} chars, must be 1-180")
